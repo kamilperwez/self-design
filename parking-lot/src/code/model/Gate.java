@@ -1,10 +1,20 @@
 package code.model;
 
+import code.model.constants.GateStatus;
+import code.model.constants.GateType;
+
 public class Gate {
     private int id;
     private GateType gateType;
     private GateStatus gateStatus;
-    private String operatorName;
+    private Operator operator;
+
+    public Gate(int id, GateType gateType, GateStatus gateStatus, Operator operator) {
+        this.id = id;
+        this.gateType = gateType;
+        this.gateStatus = gateStatus;
+        this.operator = operator;
+    }
 
     public int getId() {
         return id;
@@ -30,11 +40,11 @@ public class Gate {
         this.gateStatus = gateStatus;
     }
 
-    public String getOperatorName() {
-        return operatorName;
+    public Operator getOperator() {
+        return operator;
     }
 
-    public void setOperatorName(String operatorName) {
-        this.operatorName = operatorName;
+    public void setOperator(Operator operator) {
+        this.operator = operator;
     }
 }
