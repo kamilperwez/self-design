@@ -5,28 +5,18 @@ import code.model.constants.ParkingSpotType;
 import code.model.constants.VehicleType;
 
 public class ParkingSpot {
-    private int id;
     private int number;
     private VehicleType vehicleType;
     private ParkingSpotType parkingSpotType;
     private ParkingSpotStatus parkingSpotStatus;
     private Vehicle vehicle;
 
-    public ParkingSpot(int id, int number, VehicleType vehicleType, ParkingSpotType parkingSpotType, ParkingSpotStatus parkingSpotStatus, Vehicle vehicle) {
-        this.id = id;
+    public ParkingSpot(int number, VehicleType vehicleType, ParkingSpotType parkingSpotType, ParkingSpotStatus parkingSpotStatus, Vehicle vehicle) {
         this.number = number;
         this.vehicleType = vehicleType;
         this.parkingSpotType = parkingSpotType;
         this.parkingSpotStatus = parkingSpotStatus;
         this.vehicle = vehicle;
-    }
-
-    public int getId() {
-        return id;
-    }
-
-    public void setId(int id) {
-        this.id = id;
     }
 
     public int getNumber() {

@@ -5,26 +5,16 @@ import code.model.constants.ParkingFloorStatus;
 import java.util.List;
 
 public class ParkingFloor {
-    private int id;
     private int floorNumber;
     private List<ParkingSpot> parkingSpotList;
     private List<Gate> gates;
     private ParkingFloorStatus parkingFloorStatus;
 
-    public ParkingFloor(int id, int floorNumber, List<ParkingSpot> parkingSpotList, List<Gate> gates, ParkingFloorStatus parkingFloorStatus) {
-        this.id = id;
+    public ParkingFloor(int floorNumber, List<ParkingSpot> parkingSpotList, List<Gate> gates, ParkingFloorStatus parkingFloorStatus) {
         this.floorNumber = floorNumber;
         this.parkingSpotList = parkingSpotList;
         this.gates = gates;
         this.parkingFloorStatus = parkingFloorStatus;
-    }
-
-    public int getId() {
-        return id;
-    }
-
-    public void setId(int id) {
-        this.id = id;
     }
 
     public int getFloorNumber() {

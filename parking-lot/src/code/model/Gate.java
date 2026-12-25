@@ -3,25 +3,15 @@ package code.model;
 import code.model.constants.GateStatus;
 import code.model.constants.GateType;
 
-public class Gate {
-    private int id;
+public class Gate extends BaseModel {
     private GateType gateType;
     private GateStatus gateStatus;
     private Operator operator;
 
-    public Gate(int id, GateType gateType, GateStatus gateStatus, Operator operator) {
-        this.id = id;
+    public Gate(GateType gateType, GateStatus gateStatus, Operator operator) {
         this.gateType = gateType;
         this.gateStatus = gateStatus;
         this.operator = operator;
-    }
-
-    public int getId() {
-        return id;
-    }
-
-    public void setId(int id) {
-        this.id = id;
     }
 
     public GateType getGateType() {
