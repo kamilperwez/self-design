@@ -4,7 +4,7 @@ import code.model.constants.ParkingSpotStatus;
 import code.model.constants.ParkingSpotType;
 import code.model.constants.VehicleType;
 
-public class ParkingSpot {
+public class ParkingSpot extends BaseModel {
     private int number;
     private VehicleType vehicleType;
     private ParkingSpotType parkingSpotType;

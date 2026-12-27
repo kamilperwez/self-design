@@ -4,7 +4,7 @@ import code.model.constants.ParkingFloorStatus;
 
 import java.util.List;
 
-public class ParkingFloor {
+public class ParkingFloor extends BaseModel{
     private int floorNumber;
     private List<ParkingSpot> parkingSpotList;
     private List<Gate> gates;
