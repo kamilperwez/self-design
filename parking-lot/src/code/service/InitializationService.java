@@ -22,6 +22,7 @@ public class InitializationService {
         System.out.println("*******  STARTING INITIALIZATION  *******");
         ParkingLot parkingLot=new ParkingLot();
         System.out.println(" EVENT PARKING LOT ");
-
+        parkingLot.setName("KAMIL KA PARKING LOT ");
+        parkingLot.setAddress(" BENGALURU ");
     }
 }
