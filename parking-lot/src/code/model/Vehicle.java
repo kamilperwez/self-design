@@ -2,7 +2,7 @@ package code.model;
 
 import code.model.constants.VehicleType;
 
-public class Vehicle {
+public class Vehicle extends BaseModel{
     private String vehicleNumber;
     private VehicleType vehicleType;
 

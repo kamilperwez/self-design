@@ -1,6 +1,6 @@
 package code.model;
 
-public class Operator {
+public class Operator extends BaseModel {
     private String name;
     private String phone;
 
