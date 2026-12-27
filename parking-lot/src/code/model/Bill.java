@@ -13,6 +13,10 @@ public class Bill extends BaseModel{
     private PaymentMode paymentMode;
     private String paymentReferenceNumber;
 
+    public Bill(){
+
+    }
+
     public Bill(LocalDateTime exitTime, double amount, BillStatus billStatus, Ticket ticket, PaymentMode paymentMode, String paymentReferenceNumber) {
         this.exitTime = exitTime;
         this.amount = amount;

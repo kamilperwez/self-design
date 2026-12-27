@@ -14,8 +14,13 @@ public class ParkingLot extends BaseModel{
     private List<VehicleType> vehicleTypesSupported;
     private List<Operator> operators;
     private int capacity;
+    private int currentOccupancy;
     private BillCalculationStrategy b;
     private SlotAllocationStrategy slotAllocationStrategy;
+
+    public ParkingLot(){
+
+    }
 
     public ParkingLot(String name, String address, List<ParkingFloor> floors, ParkingLotStatus parkingLotStatus, List<VehicleType> vehicleTypesSupported, List<Operator> operators, int capacity, BillCalculationStrategy b, SlotAllocationStrategy slotAllocationStrategy) {
         this.name = name;
