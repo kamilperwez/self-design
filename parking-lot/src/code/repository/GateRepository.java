@@ -11,6 +11,9 @@ public class GateRepository {
     private HashMap<Integer, Gate> gates;
     private static int idCounter=1;
 
+    public GateRepository() {
+    }
+
     public GateRepository(HashMap<Integer, Gate> gates) {
         this.gates = gates;
     }

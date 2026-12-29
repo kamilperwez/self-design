@@ -13,6 +13,9 @@ public class BillRepository {
     private HashMap<Integer, Bill> bills;
     private static int idCounter = 1;
 
+    public BillRepository() {
+    }
+
     public BillRepository(HashMap<Integer, Bill> bills) {
         this.bills = bills;
     }

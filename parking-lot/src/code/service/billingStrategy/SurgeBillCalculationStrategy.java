@@ -23,7 +23,7 @@ public class SurgeBillCalculationStrategy implements BillCalculationStrategy{
         return instance;
     }
     @Override
-    public Bill generateBill(Ticket ticket, double occupancyRatio) {
+    public double calculateBill(Ticket ticket, double occupancyRatio) {
         LocalDateTime entryTime= ticket.getEntryTime();
         LocalDateTime exitTime=LocalDateTime.now();
         long numberOfSeconds= ChronoUnit.SECONDS.between(entryTime,exitTime);
@@ -51,6 +51,6 @@ public class SurgeBillCalculationStrategy implements BillCalculationStrategy{
         newBill.setPaymentMode(PaymentMode.CASH);
         newBill.setPaymentReferenceNumber("XYZ123456");
         newBill.setBillStatus(BillStatus.PAID);
-        return newBill;
+        return totalCost;
     }
 }

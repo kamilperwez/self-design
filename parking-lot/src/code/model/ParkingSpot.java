@@ -5,13 +5,14 @@ import code.model.constants.ParkingSpotType;
 import code.model.constants.VehicleType;
 
 public class ParkingSpot extends BaseModel {
-    private int number;
+    private String number;
     private VehicleType vehicleType;
     private ParkingSpotType parkingSpotType;
     private ParkingSpotStatus parkingSpotStatus;
     private Vehicle vehicle;
+    public ParkingSpot(){}
 
-    public ParkingSpot(int number, VehicleType vehicleType, ParkingSpotType parkingSpotType, ParkingSpotStatus parkingSpotStatus, Vehicle vehicle) {
+    public ParkingSpot(String number, VehicleType vehicleType, ParkingSpotType parkingSpotType, ParkingSpotStatus parkingSpotStatus, Vehicle vehicle) {
         this.number = number;
         this.vehicleType = vehicleType;
         this.parkingSpotType = parkingSpotType;
@@ -19,11 +20,11 @@ public class ParkingSpot extends BaseModel {
         this.vehicle = vehicle;
     }
 
-    public int getNumber() {
+    public String getNumber() {
         return number;
     }
 
-    public void setNumber(int number) {
+    public void setNumber(String number) {
         this.number = number;
     }
 

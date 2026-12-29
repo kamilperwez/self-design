@@ -15,7 +15,7 @@ public class ParkingLot extends BaseModel{
     private List<Operator> operators;
     private int capacity;
     private int currentOccupancy;
-    private BillCalculationStrategy b;
+    private BillCalculationStrategy billCalculationStrategy;
     private SlotAllocationStrategy slotAllocationStrategy;
 
     public ParkingLot(){
@@ -30,7 +30,7 @@ public class ParkingLot extends BaseModel{
         this.vehicleTypesSupported = vehicleTypesSupported;
         this.operators = operators;
         this.capacity = capacity;
-        this.b = b;
+        this.billCalculationStrategy = b;
         this.slotAllocationStrategy = slotAllocationStrategy;
     }
 
@@ -90,12 +90,12 @@ public class ParkingLot extends BaseModel{
         this.capacity = capacity;
     }
 
-    public BillCalculationStrategy getB() {
-        return b;
+    public BillCalculationStrategy getBillCalculationStrategy() {
+        return billCalculationStrategy;
     }
 
-    public void setB(BillCalculationStrategy b) {
-        this.b = b;
+    public void setBillCalculationStrategy(BillCalculationStrategy billCalculationStrategy) {
+        this.billCalculationStrategy = billCalculationStrategy;
     }
 
     public SlotAllocationStrategy getSlotAllocationStrategy() {

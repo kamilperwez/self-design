@@ -7,6 +7,7 @@ public class Gate extends BaseModel {
     private GateType gateType;
     private GateStatus gateStatus;
     private Operator operator;
+    public  Gate(){}
 
     public Gate(GateType gateType, GateStatus gateStatus, Operator operator) {
         this.gateType = gateType;

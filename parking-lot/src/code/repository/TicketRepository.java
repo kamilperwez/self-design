@@ -12,6 +12,9 @@ public class TicketRepository {
 
     private HashMap<Integer, Ticket> tickets;
     private static int idCounter = 1;
+    public TicketRepository(){
+
+    }
 
     public TicketRepository(HashMap<Integer, Ticket> tickets) {
         this.tickets = tickets;

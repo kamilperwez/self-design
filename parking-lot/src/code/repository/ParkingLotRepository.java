@@ -9,6 +9,7 @@ import java.util.List;
 
 public class ParkingLotRepository {
     private HashMap<Integer, ParkingLot> parkingLots;
+    public ParkingLotRepository(){}
 
     private static int idCounter=1;
 

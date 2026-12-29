@@ -5,5 +5,5 @@ import code.model.Ticket;
 
 public interface BillCalculationStrategy {
 
-    public Bill generateBill(Ticket ticket, double occupancyRatio);
+    public double calculateBill(Ticket ticket, double occupancyRatio);
 }

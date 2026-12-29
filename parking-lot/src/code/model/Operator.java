@@ -8,6 +8,7 @@ public class Operator extends BaseModel {
         this.name = name;
         this.phone = phone;
     }
+    public Operator(){}
 
     public String getName() {
         return name;
