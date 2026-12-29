@@ -32,13 +32,7 @@ public class SimpleBillCalculationStrategy implements BillCalculationStrategy{
         int initialCost=CostConfiguration.initialHourCostMap.get(ticket.getVehicle().getVehicleType());
         int additionalCost=CostConfiguration.additionalHourCostMap.get(ticket.getVehicle().getVehicleType())*(numberOfHours-1);
         double totalCost=initialCost+additionalCost;
-        Bill newBill=new Bill();
-        newBill.setExitTime(exitTime);
-        newBill.setAmount(totalCost);
-        newBill.setCreateAt(entryTime);
-        newBill.setPaymentMode(PaymentMode.CASH);
-        newBill.setPaymentReferenceNumber("XYZ123456");
-        newBill.setBillStatus(BillStatus.PAID);
+
         return totalCost;
     }
 }

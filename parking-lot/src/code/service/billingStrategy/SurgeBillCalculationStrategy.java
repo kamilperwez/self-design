@@ -44,13 +44,6 @@ public class SurgeBillCalculationStrategy implements BillCalculationStrategy{
         }
 
 
-        Bill newBill=new Bill();
-        newBill.setExitTime(exitTime);
-        newBill.setAmount(totalCost);
-        newBill.setCreateAt(entryTime);
-        newBill.setPaymentMode(PaymentMode.CASH);
-        newBill.setPaymentReferenceNumber("XYZ123456");
-        newBill.setBillStatus(BillStatus.PAID);
         return totalCost;
     }
 }

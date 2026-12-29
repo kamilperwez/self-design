@@ -74,6 +74,14 @@ public class ParkingLot extends BaseModel{
         this.vehicleTypesSupported = vehicleTypesSupported;
     }
 
+    public int getCurrentOccupancy() {
+        return currentOccupancy;
+    }
+
+    public void setCurrentOccupancy(int currentOccupancy) {
+        this.currentOccupancy = currentOccupancy;
+    }
+
     public List<Operator> getOperators() {
         return operators;
     }
