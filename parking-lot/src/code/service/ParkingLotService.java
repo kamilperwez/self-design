@@ -21,17 +21,26 @@ public class ParkingLotService {
     private ParkingSpotRepository parkingSpotRepository;
     private TicketRepository ticketRepository;
     private BillRepository billRepository;
+    private VehicleRepository vehicleRepository;
 
-    public ParkingLotService() {
-        this.parkingSpotRepository=new ParkingSpotRepository();
-        this.ticketRepository=new TicketRepository();
-        this.parkingLotRepository=new ParkingLotRepository();
-        this.gateRepository=new GateRepository();
-        this.billRepository=new BillRepository();
+    public ParkingLotService(ParkingLotRepository parkingLotRepository,
+                             ParkingSpotRepository parkingSpotRepository,
+                             GateRepository gateRepository,
+                             TicketRepository ticketRepository,
+                             BillRepository billRepository,
+                             VehicleRepository vehicleRepository) {
+        this.parkingLotRepository = parkingLotRepository;
+        this.parkingSpotRepository = parkingSpotRepository;
+        this.gateRepository = gateRepository;
+        this.ticketRepository = ticketRepository;
+        this.billRepository = billRepository;
+        this.vehicleRepository = vehicleRepository;
     }
 
     public Ticket generateTicket(int parkingLotId, Vehicle vehicle, int gateId){
         ParkingLot parkingLot=parkingLotRepository.getById(parkingLotId);
+        vehicleRepository.save(vehicle);
+
         SlotAllocationStrategy slotAllocationStrategy= SlotAllocationStrategyFactory.getSlotAllocationStrategy(SlotAllocationStrategies.LINEAR);
         ParkingSpot parkingSpot=slotAllocationStrategy.getSlotForVehicle(parkingLot,vehicle);
 
@@ -45,14 +54,15 @@ public class ParkingLotService {
         parkingSpot.setParkingSpotStatus(ParkingSpotStatus.OCCUPIED);
         parkingSpot.setVehicle(vehicle);
         parkingSpotRepository.save(parkingSpot);
-        ticketRepository.save(ticket);
-        return ticket;
+        parkingLot.setCurrentOccupancy(parkingLot.getCurrentOccupancy() + 1);
+        parkingLotRepository.save(parkingLot);
+        return ticketRepository.save(ticket);
     }
-    public Bill generateBill(int parkingLotId, int ticketId, int gateId ){
-       // Bill bill=new Bill();
+
+    public Bill generateBill(int parkingLotId, int ticketId, int gateId){
         ParkingLot parkingLot=parkingLotRepository.getById(parkingLotId);
         Ticket ticket=ticketRepository.getById(ticketId);
-        Gate gate=gateRepository.getById(gateId);
+        gateRepository.getById(gateId);
         double occupancyRatio=parkingLot.getCurrentOccupancy()*1.0/parkingLot.getCapacity();
         BillCalculationStrategy billCalculationStrategy = BillCalculationStrategyFactory.getBillCalculationStrategy(BillCalculationStrategies.SIMPLE);
         double totalCost=billCalculationStrategy.calculateBill(ticket,occupancyRatio);
@@ -62,7 +72,7 @@ public class ParkingLotService {
         newBill.setAmount(totalCost);
         newBill.setTicket(ticket);
         newBill.setPaymentMode(PaymentMode.CASH);
-        newBill.setPaymentReferenceNumber("XYZ123456");
+        newBill.setPaymentReferenceNumber("XYZ" + System.currentTimeMillis());
         newBill.setBillStatus(BillStatus.PAID);
 
         ParkingSpot parkingSpot=ticket.getParkingSpot();
@@ -70,11 +80,26 @@ public class ParkingLotService {
         parkingSpot.setVehicle(null);
         parkingSpotRepository.save(parkingSpot);
 
-        parkingLot.setCurrentOccupancy(parkingLot.getCurrentOccupancy()-1);
+        parkingLot.setCurrentOccupancy(Math.max(0, parkingLot.getCurrentOccupancy()-1));
         parkingLotRepository.save(parkingLot);
-
+        ticketRepository.delete(ticketId);
 
         return billRepository.save(newBill);
+    }
 
+    public ParkingLot getParkingLot(int parkingLotId){
+        return parkingLotRepository.getById(parkingLotId);
+    }
+
+    public java.util.List<ParkingSpot> getParkingSpots(){
+        return parkingSpotRepository.getAllParkingSpots();
+    }
+
+    public java.util.List<Ticket> getActiveTickets(){
+        return ticketRepository.getAllTickets();
+    }
+
+    public java.util.List<Bill> getBills(){
+        return billRepository.getAllBills();
     }
 }

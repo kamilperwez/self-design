@@ -11,7 +11,9 @@ public class ParkingFloorRepository {
     private HashMap<Integer, ParkingFloor> parkingFloors;
 
     private static int idCounter=1;
-    public  ParkingFloorRepository(){}
+    public  ParkingFloorRepository(){
+        this.parkingFloors = new HashMap<>();
+    }
 
     public ParkingFloorRepository(HashMap<Integer, ParkingFloor> ParkingFloor) {
         this.parkingFloors = ParkingFloor;

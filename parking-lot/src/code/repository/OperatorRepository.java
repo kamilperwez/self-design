@@ -1,4 +1,3 @@
-
 package code.repository;
 
 import code.exception.OperatorNotFoundException;
@@ -13,8 +12,8 @@ public class OperatorRepository {
     private HashMap<Integer, Operator> operators;
     private static int idCounter = 1;
 
-    public OperatorRepository(HashMap<Integer, Operator> operators) {
-        this.operators = operators;
+    public OperatorRepository() {
+        this.operators = new HashMap<>();
     }
 
     public Operator getById(int id) {

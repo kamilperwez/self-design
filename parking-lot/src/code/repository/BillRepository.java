@@ -1,4 +1,3 @@
-
 package code.repository;
 
 import code.exception.BillNotFoundException;
@@ -14,6 +13,7 @@ public class BillRepository {
     private static int idCounter = 1;
 
     public BillRepository() {
+        this.bills = new HashMap<>();
     }
 
     public BillRepository(HashMap<Integer, Bill> bills) {

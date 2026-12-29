@@ -1,4 +1,3 @@
-
 package code.repository;
 
 import code.exception.VehicleNotFoundException;
@@ -13,8 +12,8 @@ public class VehicleRepository {
     private HashMap<Integer, Vehicle> vehicles;
     private static int idCounter = 1;
 
-    public VehicleRepository(HashMap<Integer, Vehicle> vehicles) {
-        this.vehicles = vehicles;
+    public VehicleRepository() {
+        this.vehicles = new HashMap<>();
     }
 
     public Vehicle getById(int id) {

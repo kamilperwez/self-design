@@ -29,6 +29,9 @@ public class SimpleBillCalculationStrategy implements BillCalculationStrategy{
         LocalDateTime exitTime=LocalDateTime.now();
         long numberOfSeconds= ChronoUnit.SECONDS.between(entryTime,exitTime);
         int numberOfHours=(int)(Math.ceil(numberOfSeconds/3600.0));
+        if (numberOfHours < 1) {
+            numberOfHours = 1;
+        }
         int initialCost=CostConfiguration.initialHourCostMap.get(ticket.getVehicle().getVehicleType());
         int additionalCost=CostConfiguration.additionalHourCostMap.get(ticket.getVehicle().getVehicleType())*(numberOfHours-1);
         double totalCost=initialCost+additionalCost;

@@ -14,69 +14,87 @@ public class InitializationService {
     private ParkingSpotRepository parkingSpotRepository;
     private ParkingFloorRepository parkingFloorRepository;
     private OperatorRepository operatorRepository;
+    private TicketRepository ticketRepository;
+    private BillRepository billRepository;
+    private VehicleRepository vehicleRepository;
 
-    public InitializationService(GateRepository gateRepository, ParkingLotRepository parkingLotRepository, ParkingSpotRepository parkingSpotRepository, ParkingFloorRepository parkingFloorRepository, OperatorRepository operatorRepository) {
-        this.gateRepository = gateRepository;
-        this.parkingLotRepository = parkingLotRepository;
-        this.parkingSpotRepository = parkingSpotRepository;
-        this.parkingFloorRepository = parkingFloorRepository;
-        this.operatorRepository = operatorRepository;
+    public InitializationService() {
+        this.gateRepository = new GateRepository();
+        this.parkingLotRepository = new ParkingLotRepository();
+        this.parkingSpotRepository = new ParkingSpotRepository();
+        this.parkingFloorRepository = new ParkingFloorRepository();
+        this.operatorRepository = new OperatorRepository();
+        this.ticketRepository = new TicketRepository();
+        this.billRepository = new BillRepository();
+        this.vehicleRepository = new VehicleRepository();
     }
 
     public void init(){
+        if (!parkingLotRepository.getAllParkingLot().isEmpty()) {
+            return;
+        }
+
         System.out.println("*******  STARTING INITIALIZATION  *******");
-        ParkingLot parkingLot=new ParkingLot();
-        System.out.println(" EVENT PARKING LOT ");
-        parkingLot.setName("KAMIL KA PARKING LOT ");
-        parkingLot.setAddress(" BENGALURU ");
+        ParkingLot parkingLot = new ParkingLot();
+        parkingLot.setName("KAMIL KA PARKING LOT");
+        parkingLot.setAddress("BENGALURU");
         parkingLot.setParkingLotStatus(ParkingLotStatus.AVAILABLE);
         parkingLot.setCapacity(100);
-        parkingLot.setVehicleTypesSupported(List.of(VehicleType.FOUR_WHEELER,VehicleType.TWO_WHEELER));
-        parkingLot=parkingLotRepository.save(parkingLot);
+        parkingLot.setCurrentOccupancy(0);
+        parkingLot.setVehicleTypesSupported(List.of(VehicleType.FOUR_WHEELER, VehicleType.TWO_WHEELER));
 
-        //adding Floors
-        for (int i=1;i<=10;i++){
-            ParkingFloor parkingFloor=new ParkingFloor();
+        List<ParkingFloor> floors = new ArrayList<>();
+        for (int i = 1; i <= 10; i++) {
+            ParkingFloor parkingFloor = new ParkingFloor();
             parkingFloor.setFloorNumber(i);
             parkingFloor.setParkingFloorStatus(ParkingFloorStatus.AVAILABLE);
-            List<ParkingSpot> parkingSpotList=new ArrayList<>();
-            for(int j=1;j<=10;j++){
-                ParkingSpot parkingSpot=new ParkingSpot();
-                parkingSpot.setNumber(i+":"+j);
-                parkingSpot.setParkingSpotStatus(ParkingSpotStatus.AVAILABLE);
-                parkingSpot.setVehicleType((j%2==0?VehicleType.FOUR_WHEELER:VehicleType.TWO_WHEELER));
-                parkingSpot=parkingSpotRepository.save(parkingSpot);
-                parkingSpotList.add(parkingSpot);
 
+            List<ParkingSpot> parkingSpotList = new ArrayList<>();
+            for (int j = 1; j <= 10; j++) {
+                ParkingSpot parkingSpot = new ParkingSpot();
+                parkingSpot.setNumber(i + ":" + j);
+                parkingSpot.setParkingSpotStatus(ParkingSpotStatus.AVAILABLE);
+                parkingSpot.setVehicleType(j % 2 == 0
+                        ? VehicleType.FOUR_WHEELER
+                        : VehicleType.TWO_WHEELER);
+                parkingSpotList.add(parkingSpotRepository.save(parkingSpot));
             }
 
-            //Operator-hard coded later add crate different service/controller
-            Operator operator=new Operator();
-            operator.setName("Human Being");
-            operator.setPhone("999999");
+            Operator operator = new Operator();
+            operator.setName("Operator " + i);
+            operator.setPhone("9999999999");
             operator.setCreateAt(LocalDateTime.now());
-            operator=operatorRepository.save(operator);
+            operator = operatorRepository.save(operator);
 
-            //Gate
-            Gate entryGate=new Gate();
+            Gate entryGate = new Gate();
             entryGate.setGateStatus(GateStatus.OPEN);
             entryGate.setGateType(GateType.ENTRY);
             entryGate.setOperator(operator);
-            entryGate=gateRepository.save(entryGate);
+            entryGate = gateRepository.save(entryGate);
 
-            Gate exitGate=new Gate();
+            Gate exitGate = new Gate();
             exitGate.setGateStatus(GateStatus.OPEN);
-            exitGate.setGateType(GateType.ENTRY);
+            exitGate.setGateType(GateType.EXIT);
             exitGate.setOperator(operator);
-            exitGate=gateRepository.save(exitGate);
+            exitGate = gateRepository.save(exitGate);
 
-            List<Gate> gates=new ArrayList<>();
-            gates.add(entryGate);
-            gates.add(exitGate);
             parkingFloor.setParkingSpotList(parkingSpotList);
-            parkingFloor=parkingFloorRepository.save(parkingFloor);
+            parkingFloor.setGates(List.of(entryGate, exitGate));
+            floors.add(parkingFloorRepository.save(parkingFloor));
         }
 
+        parkingLot.setFloors(floors);
+        parkingLotRepository.save(parkingLot);
+        System.out.println("*******  INITIALIZATION COMPLETE  *******");
+    }
 
+    public ParkingLotService getParkingLotService() {
+        return new ParkingLotService(
+                parkingLotRepository,
+                parkingSpotRepository,
+                gateRepository,
+                ticketRepository,
+                billRepository,
+                vehicleRepository);
     }
 }

@@ -1,15 +1,27 @@
 package code.controller;
 
-import code.service.InitializationService;
 import code.service.ParkingLotService;
 
 public class ParkingLotController {
-    private ParkingLotService parkingLotService;
-    private InitializationService initializationService;
+    private final EntryController entryController;
+    private final ExitController exitController;
+    private final StatusController statusController;
 
-    public ParkingLotController(){
-        this.parkingLotService=new ParkingLotService();
-
+    public ParkingLotController(ParkingLotService parkingLotService) {
+        this.entryController = new EntryController(parkingLotService);
+        this.exitController = new ExitController(parkingLotService);
+        this.statusController = new StatusController(parkingLotService);
     }
 
+    public EntryController entry() {
+        return entryController;
+    }
+
+    public ExitController exit() {
+        return exitController;
+    }
+
+    public StatusController status() {
+        return statusController;
+    }
 }

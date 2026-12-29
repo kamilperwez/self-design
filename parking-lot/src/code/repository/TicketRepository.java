@@ -1,4 +1,3 @@
-
 package code.repository;
 
 import code.exception.TicketNotFoundException;
@@ -13,7 +12,7 @@ public class TicketRepository {
     private HashMap<Integer, Ticket> tickets;
     private static int idCounter = 1;
     public TicketRepository(){
-
+        this.tickets = new HashMap<>();
     }
 
     public TicketRepository(HashMap<Integer, Ticket> tickets) {

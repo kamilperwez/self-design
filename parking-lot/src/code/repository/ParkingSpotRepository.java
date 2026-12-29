@@ -10,7 +10,9 @@ import java.util.List;
 public class ParkingSpotRepository {
     private HashMap<Integer, ParkingSpot> parkingSpots;
     private static int idCounter=1;
-    public ParkingSpotRepository(){}
+    public ParkingSpotRepository(){
+        this.parkingSpots = new HashMap<>();
+    }
 
     public ParkingSpotRepository(HashMap<Integer, ParkingSpot> parkingSpots) {
         this.parkingSpots = parkingSpots;
